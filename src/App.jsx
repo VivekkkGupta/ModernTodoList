@@ -50,10 +50,15 @@ export default function App() {
   }, [])
 
   async function fetchTodos() {
-    const { data, error } = await supabase
-      .from('todos').select('*').order('position', { ascending: true })
-    if (!error) setTodos(data || [])
-    setLoading(false)
+    try {
+      const { data, error } = await supabase
+        .from('todos').select('*').order('position', { ascending: true })
+      if (!error) setTodos(data || [])
+    } catch (e) {
+      console.error('Failed to fetch todos:', e)
+    } finally {
+      setLoading(false)
+    }
   }
 
   async function addTodo(todo) {
